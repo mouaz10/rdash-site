@@ -33,7 +33,7 @@
   .lang a { padding:5px 12px; border-radius:999px; color:var(--mute); font-size:.85rem; }
   html[data-lang="en"] .lang a[data-l="en"], html[data-lang="fr"] .lang a[data-l="fr"] { background:var(--ink); color:#0B0F12; font-weight:700; }
   /* hero */
-  .hero { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:70px 0 40px; min-height:calc(100vh - 90px); }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:30px; align-items:center; padding:56px 0 30px; }
   .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--mute); font-size:.85rem; }
   .eyebrow i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); animation:pulse 2s infinite; }
   @keyframes pulse { 50% { opacity:.35; } }
@@ -49,15 +49,15 @@
   .trust { display:flex; gap:18px; flex-wrap:wrap; margin-top:30px; color:var(--mute); font-size:.9rem; }
   .trust span::before { content:"✓ "; color:var(--green); font-weight:700; }
   /* phone fan */
-  .fan { position:relative; height:640px; perspective:1400px; }
-  .ph { position:absolute; top:50%; left:50%; width:270px; border-radius:40px; overflow:hidden; border:1px solid rgba(255,255,255,.14); box-shadow:0 50px 100px rgba(0,0,0,.65), 0 0 0 6px rgba(255,255,255,.03); background:#0E1418; }
+  .fan { position:relative; height:620px; perspective:1400px; min-width:0; }
+  .ph { position:absolute; top:50%; left:50%; width:240px; border-radius:40px; overflow:hidden; border:1px solid rgba(255,255,255,.14); box-shadow:0 50px 100px rgba(0,0,0,.65), 0 0 0 6px rgba(255,255,255,.03); background:#0E1418; }
   .ph img { display:block; width:100%; height:auto; }
   .ph.c { z-index:3; transform:translate(-50%,-50%) translateZ(60px); animation:fl1 7s ease-in-out infinite; }
-  .ph.l { z-index:2; transform:translate(-128%,-46%) rotateY(18deg) rotateZ(-5deg) scale(.88); filter:brightness(.8); animation:fl2 8s ease-in-out infinite; }
-  .ph.r { z-index:2; transform:translate(28%,-46%) rotateY(-18deg) rotateZ(5deg) scale(.88); filter:brightness(.8); animation:fl3 9s ease-in-out infinite; }
+  .ph.l { z-index:2; transform:translate(-98%,-46%) rotateY(18deg) rotateZ(-6deg) scale(.82); filter:brightness(.8); animation:fl2 8s ease-in-out infinite; }
+  .ph.r { z-index:2; transform:translate(-2%,-46%) rotateY(-18deg) rotateZ(6deg) scale(.82); filter:brightness(.8); animation:fl3 9s ease-in-out infinite; }
   @keyframes fl1 { 50% { transform:translate(-50%,-53%) translateZ(60px); } }
-  @keyframes fl2 { 50% { transform:translate(-128%,-49%) rotateY(18deg) rotateZ(-5deg) scale(.88); } }
-  @keyframes fl3 { 50% { transform:translate(28%,-49%) rotateY(-18deg) rotateZ(5deg) scale(.88); } }
+  @keyframes fl2 { 50% { transform:translate(-98%,-49%) rotateY(18deg) rotateZ(-6deg) scale(.82); } }
+  @keyframes fl3 { 50% { transform:translate(-2%,-49%) rotateY(-18deg) rotateZ(6deg) scale(.82); } }
   .glow { position:absolute; left:50%; top:50%; width:420px; height:420px; transform:translate(-50%,-50%); background:radial-gradient(closest-side,rgba(125,214,246,.35),transparent); filter:blur(30px); z-index:0; }
   /* stats */
   .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin:30px 0 20px; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:var(--line); }
@@ -94,7 +94,7 @@
   footer { margin-top:60px; border-top:1px solid var(--line); padding:30px 0 70px; color:var(--mute); font-size:.88rem; }
   footer p { max-width:62em; } footer a { margin-right:18px; }
   .rv { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; } .rv.in { opacity:1; transform:none; }
-  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:36px; min-height:0;} .fan{height:520px;} .ph{width:220px;} .stats{grid-template-columns:repeat(2,1fr);} .bento,.levels{grid-template-columns:1fr;} .c2,.c3,.c4,.c6{grid-column:auto;} .nav .links a.l{display:none;} }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:30px;} .fan{height:520px;} .ph{width:200px;} .stats{grid-template-columns:repeat(2,1fr);} .bento,.levels{grid-template-columns:1fr;} .c2,.c3,.c4,.c6{grid-column:auto;} .nav .links a.l{display:none;} }
   @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} .rv{opacity:1;transform:none;} html{scroll-behavior:auto} }
 </style>
 <script>
