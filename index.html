@@ -25,15 +25,26 @@
   .soon { display:inline-block; margin-top:10px; padding:10px 16px; border-radius:12px; background:var(--orange); color:#0E1316; font-weight:600; text-decoration:none; }
   footer { margin-top:3em; color:var(--mute); font-size:.9rem; }
   hr { border:0; border-top:1px solid var(--line); margin:3.2em 0 0; }
+  body [lang="fr"], body [lang="en"] { }
+  html[data-lang="en"] body [lang="fr"], html[data-lang="fr"] body [lang="en"] { display:none; }
+  hr { display:none; }
+  .lang a { cursor:pointer; }
 </style>
+<script>
+(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("lang")}catch(e){}
+if(l!=="fr"&&l!=="en"){l=(navigator.language||"en").toLowerCase().indexOf("fr")===0?"fr":"en"}
+d.setAttribute("data-lang",l);d.lang=l;
+window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStorage.setItem("lang",x)}catch(e){}return false};})();
+</script>
+
 </head>
 <body>
 <main>
 <header>
-  <img src="icon.png" alt="R-Dash icon">
-  <div><h1>R-Dash</h1><p class="tag">Your car's data on your phone, through a Bluetooth OBD adapter.</p></div>
+  <img src="icon.png" alt="R-Dash">
+  <div><h1>R-Dash</h1><p class="tag" lang="en">Your car's data on your phone, through a Bluetooth OBD adapter.</p><p class="tag" lang="fr">Les données de votre voiture sur votre téléphone, via un adaptateur OBD Bluetooth.</p></div>
 </header>
-<nav><a href="#en">English</a><a href="#fr">Français</a><a href="privacy/">Privacy / Confidentialité</a></nav>
+<nav class="lang"><a href="#" onclick="return setLang('en')">English</a><a href="#" onclick="return setLang('fr')">Français</a><a href="privacy/" lang="en">Privacy</a><a href="privacy/" lang="fr">Confidentialité</a></nav>
 
 <section id="en" lang="en">
 <a class="soon" href="#">Coming soon on Google Play</a>
@@ -90,8 +101,9 @@
 </section>
 
 <footer>
-  <p>R-Dash is published by Ste XTENDEV SUARL (Tunisia) / édité par Ste XTENDEV SUARL (Tunisie). Independent app, not affiliated with or endorsed by Renault, Dacia or any vehicle maker. Renault and Dacia are trademarks of their respective owners. / Application indépendante, ni affiliée à Renault, Dacia ou un autre constructeur, ni approuvée par eux. Renault et Dacia sont des marques de leurs propriétaires.</p>
-  <p><a href="privacy/">Privacy policy · Politique de confidentialité</a></p>
+  <p lang="en">R-Dash is published by Ste XTENDEV SUARL (Tunisia). Independent app, not affiliated with or endorsed by Renault, Dacia or any vehicle maker. Renault and Dacia are trademarks of their respective owners.</p>
+  <p lang="fr">R-Dash est édité par Ste XTENDEV SUARL (Tunisie). Application indépendante, ni affiliée à Renault, Dacia ou un autre constructeur, ni approuvée par eux. Renault et Dacia sont des marques de leurs propriétaires.</p>
+  <p><a href="privacy/" lang="en">Privacy policy</a><a href="privacy/" lang="fr">Politique de confidentialité</a></p>
 </footer>
 </main>
 </body>

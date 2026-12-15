@@ -13,10 +13,21 @@
   .date { opacity: .7; font-size: .9rem; }
   hr { margin: 3em 0; border: 0; border-top: 1px solid #8884; }
   li { margin: .3em 0; }
+  body [lang="fr"], body [lang="en"] { }
+  html[data-lang="en"] body [lang="fr"], html[data-lang="fr"] body [lang="en"] { display:none; }
+  hr { display:none; }
+  .lang a { cursor:pointer; }
 </style>
+<script>
+(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("lang")}catch(e){}
+if(l!=="fr"&&l!=="en"){l=(navigator.language||"en").toLowerCase().indexOf("fr")===0?"fr":"en"}
+d.setAttribute("data-lang",l);d.lang=l;
+window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStorage.setItem("lang",x)}catch(e){}return false};})();
+</script>
+
 </head>
 <body>
-<nav><a href="#en">English</a><a href="#fr">Français</a></nav>
+<nav class="lang"><a href="#" onclick="return setLang('en')">English</a><a href="#" onclick="return setLang('fr')">Français</a><a href="../">R-Dash</a></nav>
 
 <section id="en" lang="en">
 <h1>R-Dash — Privacy policy</h1>
