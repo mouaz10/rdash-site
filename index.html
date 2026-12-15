@@ -5,30 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R-Dash — OBD dashboard for your car</title>
 <meta name="description" content="R-Dash turns your phone into a car dashboard through a Bluetooth OBD adapter: live data, consumption, particulate filter, multi-car. No ads, no Internet access, no data collected.">
+<meta name="theme-color" content="#0B0F12">
 <link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: dark; --bg:#0E1316; --card:#1A2025; --line:#272E35; --ink:#E3E2E9; --mute:#A9ABB8; --blue:#7DD6F6; --orange:#FFB86B; }
+  :root { color-scheme: dark; --bg:#0B0F12; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09); --ink:#EDEEF3; --mute:#9AA3AE; --blue:#7DD6F6; --orange:#FFB86B; --green:#7BE0A4; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  main { max-width: 820px; margin: 0 auto; padding: 28px 18px 64px; }
-  header { display:flex; align-items:center; gap:16px; margin-bottom: 8px; }
-  header img { width:72px; height:72px; border-radius:16px; }
-  h1 { margin:0; font-size:2rem; }
-  .tag { color:var(--mute); margin:2px 0 0; }
-  nav { margin: 18px 0 8px; } nav a { margin-right:14px; color:var(--blue); }
-  h2 { margin-top: 2.2em; font-size:1.25rem; color:var(--blue); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
-  .card b { color:var(--orange); }
-  table { width:100%; border-collapse:collapse; } td,th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  a { color:var(--blue); }
-  .soon { display:inline-block; margin-top:10px; padding:10px 16px; border-radius:12px; background:var(--orange); color:#0E1316; font-weight:600; text-decoration:none; }
-  footer { margin-top:3em; color:var(--mute); font-size:.9rem; }
-  hr { border:0; border-top:1px solid var(--line); margin:3.2em 0 0; }
-  body [lang="fr"], body [lang="en"] { }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  body::before { content:""; position:fixed; inset:0; z-index:-1; background:
+    radial-gradient(900px 500px at 85% -10%, rgba(125,214,246,.18), transparent 60%),
+    radial-gradient(700px 450px at -10% 20%, rgba(255,184,107,.12), transparent 60%); }
+  body [lang="fr"], body [lang="en"] {}
   html[data-lang="en"] body [lang="fr"], html[data-lang="fr"] body [lang="en"] { display:none; }
-  hr { display:none; }
-  .lang a { cursor:pointer; }
+  a { color:var(--blue); text-decoration:none; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
+  /* top bar */
+  .top { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:1.15rem; color:var(--ink); }
+  .brand img { width:38px; height:38px; border-radius:11px; }
+  .lang { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:999px; background:var(--card); backdrop-filter:blur(10px); }
+  .lang a { padding:6px 14px; border-radius:999px; color:var(--mute); font-size:.9rem; cursor:pointer; }
+  html[data-lang="en"] .lang a[data-l="en"], html[data-lang="fr"] .lang a[data-l="fr"] { background:var(--ink); color:#0B0F12; font-weight:600; }
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:48px 0 70px; }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--mute); font-size:.85rem; }
+  .eyebrow i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+  h1 { font-size:clamp(2.4rem,6vw,4.2rem); line-height:1.04; letter-spacing:-.03em; margin:18px 0 16px; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--blue),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { color:var(--mute); font-size:1.15rem; max-width:34em; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px; font-weight:600; }
+  .btn.primary { background:linear-gradient(135deg,var(--orange),#ff9a5a); color:#1a1006; box-shadow:0 10px 30px rgba(255,154,90,.25); }
+  .btn.ghost { border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  /* phone */
+  .phone { justify-self:center; width:290px; aspect-ratio:9/18.5; border-radius:42px; padding:10px; background:linear-gradient(160deg,#2a323a,#11161a); border:1px solid var(--line); box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 80px rgba(125,214,246,.15); transform:rotate(3deg); }
+  .screen { height:100%; border-radius:33px; background:#0E1418; padding:20px 16px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
+  .sbar { display:flex; justify-content:space-between; color:var(--mute); font-size:.7rem; }
+  .gauge { position:relative; margin:4px auto 0; width:200px; height:120px; }
+  .gauge svg { width:100%; height:100%; }
+  .gauge .v { position:absolute; inset:auto 0 6px 0; text-align:center; line-height:1; }
+  .gauge .v b { font-size:2.6rem; letter-spacing:-.03em; } .gauge .v span { display:block; font-size:.7rem; color:var(--mute); margin-top:4px; }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .tile { background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
+  .tile small { color:var(--mute); font-size:.66rem; display:block; } .tile b { font-size:1.15rem; }
+  .tile .bar { height:4px; border-radius:4px; background:rgba(255,255,255,.1); margin-top:6px; overflow:hidden; } .tile .bar i { display:block; height:100%; background:var(--blue); }
+  .pill { align-self:flex-start; font-size:.68rem; padding:4px 10px; border-radius:999px; background:rgba(123,224,164,.14); color:var(--green); }
+  /* sections */
+  section { padding:30px 0; }
+  h2 { font-size:clamp(1.7rem,3.6vw,2.4rem); letter-spacing:-.02em; margin:0 0 8px; }
+  .sub { color:var(--mute); margin:0 0 28px; max-width:40em; }
+  .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; backdrop-filter:blur(8px); transition:transform .2s, border-color .2s; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(125,214,246,.4); }
+  .card h3 { margin:12px 0 6px; font-size:1.1rem; } .card p { margin:0; color:var(--mute); font-size:.97rem; }
+  .ico { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:1.3rem; background:rgba(125,214,246,.12); }
+  .c2 { grid-column:span 2; } .c3 { grid-column:span 3; } .c4 { grid-column:span 4; }
+  .card.hl { background:linear-gradient(135deg,rgba(125,214,246,.16),rgba(255,184,107,.10)); }
+  .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .lvl .tag { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
+  .lvl.full .tag { background:rgba(123,224,164,.15); color:var(--green); }
+  .lvl.part .tag { background:rgba(255,184,107,.15); color:var(--orange); }
+  .lvl.gen .tag { background:rgba(125,214,246,.15); color:var(--blue); }
+  .need { margin-top:18px; color:var(--mute); }
+  .need b { color:var(--ink); }
+  footer { border-top:1px solid var(--line); margin-top:50px; padding:30px 0 60px; color:var(--mute); font-size:.88rem; }
+  footer p { max-width:60em; } footer a { margin-right:16px; }
+  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:20px;} .phone{transform:none; width:260px;} .bento,.levels{grid-template-columns:1fr;} .c2,.c3,.c4{grid-column:auto;} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .card{transition:none} }
 </style>
 <script>
 (function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("lang")}catch(e){}
@@ -36,75 +79,99 @@ if(l!=="fr"&&l!=="en"){l=(navigator.language||"en").toLowerCase().indexOf("fr")=
 d.setAttribute("data-lang",l);d.lang=l;
 window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStorage.setItem("lang",x)}catch(e){}return false};})();
 </script>
-
 </head>
 <body>
-<main>
-<header>
-  <img src="icon.png" alt="R-Dash">
-  <div><h1>R-Dash</h1><p class="tag" lang="en">Your car's data on your phone, through a Bluetooth OBD adapter.</p><p class="tag" lang="fr">Les données de votre voiture sur votre téléphone, via un adaptateur OBD Bluetooth.</p></div>
-</header>
-<nav class="lang"><a href="#" onclick="return setLang('en')">English</a><a href="#" onclick="return setLang('fr')">Français</a><a href="privacy/" lang="en">Privacy</a><a href="privacy/" lang="fr">Confidentialité</a></nav>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><img src="icon.png" alt="R-Dash">R-Dash</div>
+    <div class="lang"><a data-l="en" href="#" onclick="return setLang('en')">EN</a><a data-l="fr" href="#" onclick="return setLang('fr')">FR</a></div>
+  </div>
 
-<section id="en" lang="en">
-<a class="soon" href="#">Coming soon on Google Play</a>
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><i></i><span lang="en">Android · Bluetooth OBD</span><span lang="fr">Android · OBD Bluetooth</span></span>
+      <h1 lang="en">Your car, <em>live</em> on your phone.</h1>
+      <h1 lang="fr">Votre voiture, <em>en direct</em> sur votre téléphone.</h1>
+      <p class="lead" lang="en">R-Dash reads your car through a Bluetooth OBD adapter and turns the data into a clear dashboard: speed, temperatures, consumption, particulate filter. No ads, no account, no Internet access.</p>
+      <p class="lead" lang="fr">R-Dash lit votre voiture via un adaptateur OBD Bluetooth et la transforme en tableau de bord clair : vitesse, températures, consommation, filtre à particules. Sans publicité, sans compte, sans accès Internet.</p>
+      <div class="cta">
+        <a class="btn primary" href="#" lang="en">Coming soon on Google Play</a>
+        <a class="btn primary" href="#" lang="fr">Bientôt sur Google Play</a>
+        <a class="btn ghost" href="#features"><span lang="en">See what it does</span><span lang="fr">Découvrir</span></a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="sbar"><span>R-Dash</span><span>● OBD</span></div>
+        <div class="gauge">
+          <svg viewBox="0 0 200 120"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7DD6F6"/><stop offset="1" stop-color="#FFB86B"/></linearGradient></defs>
+            <path d="M15 110 A85 85 0 0 1 185 110" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M15 110 A85 85 0 0 1 150 38" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/></svg>
+          <div class="v"><b>87</b><span>km/h</span></div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><small>RPM</small><b>2 140</b><div class="bar"><i style="width:55%"></i></div></div>
+          <div class="tile"><small>Coolant</small><b>91 °C</b><div class="bar"><i style="width:70%;background:#7BE0A4"></i></div></div>
+          <div class="tile"><small>L/100</small><b>5.4</b><div class="bar"><i style="width:38%;background:#FFB86B"></i></div></div>
+          <div class="tile"><small>DPF</small><b>23 %</b><div class="bar"><i style="width:23%"></i></div></div>
+        </div>
+        <span class="pill">● Demo</span>
+      </div>
+    </div>
+  </header>
 
-<h2>What it does</h2>
-<div class="grid">
-  <div class="card"><b>Live dashboard</b><br>Speed, engine speed, temperatures, battery, boost, tyre pressures when the car provides them.</div>
-  <div class="card"><b>Consumption</b><br>Per trip, per day and per fill-up, with cost in your currency and estimated range.</div>
-  <div class="card"><b>Particulate filter</b><br>Soot level, regeneration alerts and history on supported diesel cars.</div>
-  <div class="card"><b>Several cars</b><br>Each car is recognised by its VIN and keeps its own histories.</div>
-  <div class="card"><b>Demo mode</b><br>Try every screen without a car.</div>
-  <div class="card"><b>Private by design</b><br>No ads, no account, no Internet access. Everything stays on your phone.</div>
+  <section id="features">
+    <h2 lang="en">Everything your dashboard doesn't show</h2><h2 lang="fr">Tout ce que votre tableau de bord ne montre pas</h2>
+    <p class="sub" lang="en">Live data, history and alerts, all computed on your phone.</p><p class="sub" lang="fr">Données en direct, historiques et alertes, tout est calculé sur votre téléphone.</p>
+    <div class="bento">
+      <div class="card hl c4"><div class="ico">📟</div><h3 lang="en">Live dashboard</h3><h3 lang="fr">Tableau de bord en direct</h3>
+        <p lang="en">Speed, engine speed, temperatures, battery, boost and tyre pressures when your car provides them.</p>
+        <p lang="fr">Vitesse, régime, températures, batterie, turbo et pression des pneus quand la voiture la fournit.</p></div>
+      <div class="card c2"><div class="ico">🧪</div><h3 lang="en">Demo mode</h3><h3 lang="fr">Mode démo</h3>
+        <p lang="en">Try every screen without a car.</p><p lang="fr">Essayez tous les écrans sans voiture.</p></div>
+      <div class="card c2"><div class="ico">⛽</div><h3 lang="en">Consumption</h3><h3 lang="fr">Consommation</h3>
+        <p lang="en">Per trip, per day and per fill-up, with cost in your currency and estimated range.</p>
+        <p lang="fr">Par trajet, par jour et par plein, avec le coût dans votre devise et l'autonomie estimée.</p></div>
+      <div class="card c2"><div class="ico">🔥</div><h3 lang="en">Particulate filter</h3><h3 lang="fr">Filtre à particules</h3>
+        <p lang="en">Soot level, regeneration alerts and history on supported diesel cars.</p>
+        <p lang="fr">Niveau de suie, alertes et historique des régénérations sur les diesel compatibles.</p></div>
+      <div class="card c2"><div class="ico">🚘</div><h3 lang="en">Several cars</h3><h3 lang="fr">Plusieurs voitures</h3>
+        <p lang="en">Each car is recognised by its VIN and keeps its own histories.</p>
+        <p lang="fr">Chaque voiture est reconnue par son VIN et garde ses propres historiques.</p></div>
+      <div class="card hl c6"><div class="ico">🔒</div><h3 lang="en">Private by design</h3><h3 lang="fr">Confidentialité d'abord</h3>
+        <p lang="en">No ads, no account, no Internet permission. Everything stays on your phone. <a href="privacy/">Read the privacy policy</a>.</p>
+        <p lang="fr">Aucune publicité, aucun compte, aucune permission Internet. Tout reste sur votre téléphone. <a href="privacy/">Lire la politique de confidentialité</a>.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 lang="en">Compatibility</h2><h2 lang="fr">Compatibilité</h2>
+    <p class="sub" lang="en">From vehicle-specific pages to standard OBD values.</p><p class="sub" lang="fr">Des pages propres au véhicule aux valeurs OBD standard.</p>
+    <div class="levels">
+      <div class="card lvl full"><span class="tag" lang="en">Full</span><span class="tag" lang="fr">Complet</span>
+        <p style="margin-top:12px" lang="en">Vehicle-specific pages. Verified today on the Renault Kadjar 1.6 dCi 4WD.</p>
+        <p style="margin-top:12px" lang="fr">Pages propres au véhicule. Vérifié aujourd'hui sur le Renault Kadjar 1.6 dCi 4WD.</p></div>
+      <div class="card lvl part"><span class="tag" lang="en">Partial</span><span class="tag" lang="fr">Partiel</span>
+        <p style="margin-top:12px" lang="en">Engine data for other Renault and Dacia cars, depending on the control unit. Being extended with the help of testers.</p>
+        <p style="margin-top:12px" lang="fr">Données moteur d'autres Renault et Dacia selon le calculateur. Étendu avec l'aide des testeurs.</p></div>
+      <div class="card lvl gen"><span class="tag" lang="en">Generic OBD</span><span class="tag" lang="fr">OBD générique</span>
+        <p style="margin-top:12px" lang="en">Standard OBD values (speed, rpm, temperatures, fuel) on most cars.</p>
+        <p style="margin-top:12px" lang="fr">Valeurs OBD standard (vitesse, régime, températures, carburant) sur la plupart des voitures.</p></div>
+    </div>
+    <p class="need" lang="en">You need an <b>ELM327-compatible Bluetooth OBD adapter</b> (the vLinker MC+ is recommended) and <b>Android 8 or later</b>. R-Dash only reads: it never writes to your car.</p>
+    <p class="need" lang="fr">Il faut un <b>adaptateur OBD Bluetooth compatible ELM327</b> (le vLinker MC+ est conseillé) et <b>Android 8 ou plus</b>. R-Dash ne fait que lire : il n'écrit jamais dans votre voiture.</p>
+  </section>
+
+  <section>
+    <h2 lang="en">Contact</h2><h2 lang="fr">Contact</h2>
+    <p><a href="mailto:support@xtendev.com">support@xtendev.com</a></p>
+  </section>
+
+  <footer>
+    <p lang="en">R-Dash is published by Ste XTENDEV SUARL (Tunisia). Independent app, not affiliated with or endorsed by Renault, Dacia or any vehicle maker. Renault and Dacia are trademarks of their respective owners.</p>
+    <p lang="fr">R-Dash est édité par Ste XTENDEV SUARL (Tunisie). Application indépendante, ni affiliée à Renault, Dacia ou un autre constructeur, ni approuvée par eux. Renault et Dacia sont des marques de leurs propriétaires.</p>
+    <p><a href="privacy/" lang="en">Privacy policy</a><a href="privacy/" lang="fr">Politique de confidentialité</a></p>
+  </footer>
 </div>
-
-<h2>Compatibility</h2>
-<table>
-  <tr><th>Level</th><th>What you get</th></tr>
-  <tr><td>Full</td><td>Vehicle-specific pages. Verified today on the Renault Kadjar 1.6 dCi 4WD.</td></tr>
-  <tr><td>Partial</td><td>Engine data for other Renault and Dacia cars, depending on the control unit. Being extended with the help of testers.</td></tr>
-  <tr><td>Generic OBD</td><td>Standard OBD values (speed, rpm, temperatures, fuel) on most cars.</td></tr>
-</table>
-<p>You need an ELM327-compatible Bluetooth OBD adapter (the vLinker MC+ is recommended) and Android 8 or later. R-Dash only reads: it never writes to your car.</p>
-
-<h2>Contact</h2>
-<p><a href="mailto:support@xtendev.com">support@xtendev.com</a></p>
-</section>
-
-<hr>
-
-<section id="fr" lang="fr">
-<a class="soon" href="#">Bientôt sur Google Play</a>
-
-<h2>Ce que fait l'application</h2>
-<div class="grid">
-  <div class="card"><b>Tableau de bord en direct</b><br>Vitesse, régime, températures, batterie, turbo, pression des pneus quand la voiture la fournit.</div>
-  <div class="card"><b>Consommation</b><br>Par trajet, par jour et par plein, avec le coût dans votre devise et l'autonomie estimée.</div>
-  <div class="card"><b>Filtre à particules</b><br>Niveau de suie, alertes et historique des régénérations sur les diesel compatibles.</div>
-  <div class="card"><b>Plusieurs voitures</b><br>Chaque voiture est reconnue par son VIN et garde ses propres historiques.</div>
-  <div class="card"><b>Mode démo</b><br>Essayez tous les écrans sans voiture.</div>
-  <div class="card"><b>Confidentialité d'abord</b><br>Aucune publicité, aucun compte, aucun accès Internet. Tout reste sur votre téléphone.</div>
-</div>
-
-<h2>Compatibilité</h2>
-<table>
-  <tr><th>Niveau</th><th>Ce que vous obtenez</th></tr>
-  <tr><td>Complet</td><td>Pages propres au véhicule. Vérifié aujourd'hui sur le Renault Kadjar 1.6 dCi 4WD.</td></tr>
-  <tr><td>Partiel</td><td>Données moteur d'autres Renault et Dacia selon le calculateur. Étendu avec l'aide des testeurs.</td></tr>
-  <tr><td>OBD générique</td><td>Valeurs OBD standard (vitesse, régime, températures, carburant) sur la plupart des voitures.</td></tr>
-</table>
-<p>Il faut un adaptateur OBD Bluetooth compatible ELM327 (le vLinker MC+ est conseillé) et Android 8 ou plus. R-Dash ne fait que lire : il n'écrit jamais dans votre voiture.</p>
-
-<h2>Contact</h2>
-<p><a href="mailto:support@xtendev.com">support@xtendev.com</a></p>
-</section>
-
-<footer>
-  <p lang="en">R-Dash is published by Ste XTENDEV SUARL (Tunisia). Independent app, not affiliated with or endorsed by Renault, Dacia or any vehicle maker. Renault and Dacia are trademarks of their respective owners.</p>
-  <p lang="fr">R-Dash est édité par Ste XTENDEV SUARL (Tunisie). Application indépendante, ni affiliée à Renault, Dacia ou un autre constructeur, ni approuvée par eux. Renault et Dacia sont des marques de leurs propriétaires.</p>
-  <p><a href="privacy/" lang="en">Privacy policy</a><a href="privacy/" lang="fr">Politique de confidentialité</a></p>
-</footer>
-</main>
 </body>
 </html>
