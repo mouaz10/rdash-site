@@ -5,73 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>R-Dash — OBD dashboard for your car</title>
 <meta name="description" content="R-Dash turns your phone into a car dashboard through a Bluetooth OBD adapter: live data, consumption, particulate filter, multi-car. No ads, no Internet access, no data collected.">
-<meta name="theme-color" content="#0B0F12">
+<meta name="theme-color" content="#070A0D">
 <link rel="icon" href="icon.png">
 <style>
-  :root { color-scheme: dark; --bg:#0B0F12; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.09); --ink:#EDEEF3; --mute:#9AA3AE; --blue:#7DD6F6; --orange:#FFB86B; --green:#7BE0A4; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  :root { color-scheme: dark; --bg:#070A0D; --card:rgba(255,255,255,.045); --line:rgba(255,255,255,.10); --ink:#EEF0F5; --mute:#9AA3AE; --blue:#7DD6F6; --orange:#FFB86B; --green:#7BE0A4; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  body::before { content:""; position:fixed; inset:0; z-index:-1; background:
-    radial-gradient(900px 500px at 85% -10%, rgba(125,214,246,.18), transparent 60%),
-    radial-gradient(700px 450px at -10% 20%, rgba(255,184,107,.12), transparent 60%); }
-  body [lang="fr"], body [lang="en"] {}
   html[data-lang="en"] body [lang="fr"], html[data-lang="fr"] body [lang="en"] { display:none; }
   a { color:var(--blue); text-decoration:none; }
-  .wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
-  /* top bar */
-  .top { display:flex; align-items:center; justify-content:space-between; padding:20px 0; }
-  .brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:1.15rem; color:var(--ink); }
-  .brand img { width:38px; height:38px; border-radius:11px; }
-  .lang { display:flex; gap:4px; padding:4px; border:1px solid var(--line); border-radius:999px; background:var(--card); backdrop-filter:blur(10px); }
-  .lang a { padding:6px 14px; border-radius:999px; color:var(--mute); font-size:.9rem; cursor:pointer; }
-  html[data-lang="en"] .lang a[data-l="en"], html[data-lang="fr"] .lang a[data-l="fr"] { background:var(--ink); color:#0B0F12; font-weight:600; }
+  .aurora { position:fixed; inset:0; z-index:-1; overflow:hidden; }
+  .aurora i { position:absolute; width:60vw; height:60vw; border-radius:50%; filter:blur(110px); opacity:.35; animation:drift 22s ease-in-out infinite alternate; }
+  .aurora i:nth-child(1){ background:#2aa9d6; top:-25vw; right:-15vw; }
+  .aurora i:nth-child(2){ background:#ff8a3d; bottom:-30vw; left:-20vw; opacity:.22; animation-duration:28s; }
+  .aurora i:nth-child(3){ background:#6d5cff; top:35vh; left:30vw; width:40vw; height:40vw; opacity:.16; animation-duration:34s; }
+  @keyframes drift { to { transform:translate(6vw,4vw) scale(1.15); } }
+  .grain { position:fixed; inset:0; z-index:-1; opacity:.05; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); pointer-events:none; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  /* nav */
+  .nav { position:sticky; top:12px; z-index:20; margin:12px auto 0; max-width:1092px; display:flex; align-items:center; justify-content:space-between; padding:10px 14px 10px 18px; border:1px solid var(--line); border-radius:18px; background:rgba(14,19,24,.6); backdrop-filter:blur(18px) saturate(140%); }
+  .brand { display:flex; align-items:center; gap:10px; color:var(--ink); font-weight:700; letter-spacing:-.01em; }
+  .brand img { width:32px; height:32px; border-radius:9px; }
+  .nav .links { display:flex; align-items:center; gap:6px; }
+  .nav .links a.l { color:var(--mute); padding:8px 12px; border-radius:10px; font-size:.93rem; }
+  .nav .links a.l:hover { color:var(--ink); background:rgba(255,255,255,.06); }
+  .lang { display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:999px; }
+  .lang a { padding:5px 12px; border-radius:999px; color:var(--mute); font-size:.85rem; }
+  html[data-lang="en"] .lang a[data-l="en"], html[data-lang="fr"] .lang a[data-l="fr"] { background:var(--ink); color:#0B0F12; font-weight:700; }
   /* hero */
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; padding:48px 0 70px; }
-  .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:6px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--mute); font-size:.85rem; }
-  .eyebrow i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
-  h1 { font-size:clamp(2.4rem,6vw,4.2rem); line-height:1.04; letter-spacing:-.03em; margin:18px 0 16px; }
-  h1 em { font-style:normal; background:linear-gradient(90deg,var(--blue),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .lead { color:var(--mute); font-size:1.15rem; max-width:34em; }
-  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px; font-weight:600; }
-  .btn.primary { background:linear-gradient(135deg,var(--orange),#ff9a5a); color:#1a1006; box-shadow:0 10px 30px rgba(255,154,90,.25); }
-  .btn.ghost { border:1px solid var(--line); background:var(--card); color:var(--ink); }
-  /* phone */
-  .phone { justify-self:center; width:290px; aspect-ratio:9/18.5; border-radius:42px; padding:10px; background:linear-gradient(160deg,#2a323a,#11161a); border:1px solid var(--line); box-shadow:0 40px 90px rgba(0,0,0,.6), 0 0 80px rgba(125,214,246,.15); transform:rotate(3deg); }
-  .screen { height:100%; border-radius:33px; background:#0E1418; padding:20px 16px; display:flex; flex-direction:column; gap:12px; overflow:hidden; }
-  .sbar { display:flex; justify-content:space-between; color:var(--mute); font-size:.7rem; }
-  .gauge { position:relative; margin:4px auto 0; width:200px; height:120px; }
-  .gauge svg { width:100%; height:100%; }
-  .gauge .v { position:absolute; inset:auto 0 6px 0; text-align:center; line-height:1; }
-  .gauge .v b { font-size:2.6rem; letter-spacing:-.03em; } .gauge .v span { display:block; font-size:.7rem; color:var(--mute); margin-top:4px; }
-  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .tile { background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:14px; padding:10px 12px; }
-  .tile small { color:var(--mute); font-size:.66rem; display:block; } .tile b { font-size:1.15rem; }
-  .tile .bar { height:4px; border-radius:4px; background:rgba(255,255,255,.1); margin-top:6px; overflow:hidden; } .tile .bar i { display:block; height:100%; background:var(--blue); }
-  .pill { align-self:flex-start; font-size:.68rem; padding:4px 10px; border-radius:999px; background:rgba(123,224,164,.14); color:var(--green); }
+  .hero { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; padding:70px 0 40px; min-height:calc(100vh - 90px); }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--mute); font-size:.85rem; }
+  .eyebrow i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); animation:pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  h1 { font-size:clamp(2.7rem,6.4vw,5rem); line-height:1; letter-spacing:-.04em; margin:22px 0 20px; font-weight:800; }
+  h1 em { font-style:normal; background:linear-gradient(95deg,var(--blue) 0%,#b7a6ff 45%,var(--orange) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; background-size:200% 100%; animation:shine 8s linear infinite; }
+  @keyframes shine { to { background-position:200% 0; } }
+  .lead { color:var(--mute); font-size:1.18rem; max-width:32em; margin:0; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; border-radius:16px; font-weight:700; transition:transform .2s, box-shadow .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.primary { background:linear-gradient(135deg,#ffc27f,#ff8f4f); color:#1a1006; box-shadow:0 12px 36px rgba(255,143,79,.30); }
+  .btn.ghost { border:1px solid var(--line); background:var(--card); color:var(--ink); backdrop-filter:blur(8px); }
+  .trust { display:flex; gap:18px; flex-wrap:wrap; margin-top:30px; color:var(--mute); font-size:.9rem; }
+  .trust span::before { content:"✓ "; color:var(--green); font-weight:700; }
+  /* phone fan */
+  .fan { position:relative; height:640px; perspective:1400px; }
+  .ph { position:absolute; top:50%; left:50%; width:270px; border-radius:40px; overflow:hidden; border:1px solid rgba(255,255,255,.14); box-shadow:0 50px 100px rgba(0,0,0,.65), 0 0 0 6px rgba(255,255,255,.03); background:#0E1418; }
+  .ph img { display:block; width:100%; height:auto; }
+  .ph.c { z-index:3; transform:translate(-50%,-50%) translateZ(60px); animation:fl1 7s ease-in-out infinite; }
+  .ph.l { z-index:2; transform:translate(-128%,-46%) rotateY(18deg) rotateZ(-5deg) scale(.88); filter:brightness(.8); animation:fl2 8s ease-in-out infinite; }
+  .ph.r { z-index:2; transform:translate(28%,-46%) rotateY(-18deg) rotateZ(5deg) scale(.88); filter:brightness(.8); animation:fl3 9s ease-in-out infinite; }
+  @keyframes fl1 { 50% { transform:translate(-50%,-53%) translateZ(60px); } }
+  @keyframes fl2 { 50% { transform:translate(-128%,-49%) rotateY(18deg) rotateZ(-5deg) scale(.88); } }
+  @keyframes fl3 { 50% { transform:translate(28%,-49%) rotateY(-18deg) rotateZ(5deg) scale(.88); } }
+  .glow { position:absolute; left:50%; top:50%; width:420px; height:420px; transform:translate(-50%,-50%); background:radial-gradient(closest-side,rgba(125,214,246,.35),transparent); filter:blur(30px); z-index:0; }
+  /* stats */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; margin:30px 0 20px; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:var(--line); }
+  .stat { background:rgba(10,14,18,.85); padding:26px 22px; text-align:center; }
+  .stat b { display:block; font-size:2.3rem; letter-spacing:-.03em; background:linear-gradient(135deg,var(--blue),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat span { color:var(--mute); font-size:.92rem; }
   /* sections */
-  section { padding:30px 0; }
-  h2 { font-size:clamp(1.7rem,3.6vw,2.4rem); letter-spacing:-.02em; margin:0 0 8px; }
-  .sub { color:var(--mute); margin:0 0 28px; max-width:40em; }
+  section { padding:70px 0 10px; }
+  .kick { color:var(--blue); font-weight:700; font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; }
+  h2 { font-size:clamp(1.9rem,4.2vw,3rem); letter-spacing:-.03em; line-height:1.08; margin:10px 0 12px; }
+  .sub { color:var(--mute); margin:0 0 34px; max-width:40em; font-size:1.05rem; }
+  /* gallery */
+  .gal { display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; padding:10px 24px 40px; margin:0 -24px; scrollbar-width:thin; scrollbar-color:#333 transparent; }
+  .shot { flex:0 0 auto; width:286px; scroll-snap-align:center; }
+  .shot .ph2 { border-radius:38px; overflow:hidden; border:1px solid rgba(255,255,255,.14); box-shadow:0 30px 70px rgba(0,0,0,.55); transition:transform .35s, box-shadow .35s; }
+  .shot:hover .ph2 { transform:translateY(-8px) scale(1.02); box-shadow:0 40px 90px rgba(0,0,0,.65), 0 0 60px rgba(125,214,246,.18); }
+  .shot img { display:block; width:100%; height:auto; }
+  .shot h3 { margin:16px 4px 4px; font-size:1.05rem; } .shot p { margin:0 4px; color:var(--mute); font-size:.92rem; }
+  /* bento */
   .bento { display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px; backdrop-filter:blur(8px); transition:transform .2s, border-color .2s; }
-  .card:hover { transform:translateY(-3px); border-color:rgba(125,214,246,.4); }
-  .card h3 { margin:12px 0 6px; font-size:1.1rem; } .card p { margin:0; color:var(--mute); font-size:.97rem; }
-  .ico { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:1.3rem; background:rgba(125,214,246,.12); }
-  .c2 { grid-column:span 2; } .c3 { grid-column:span 3; } .c4 { grid-column:span 4; }
-  .card.hl { background:linear-gradient(135deg,rgba(125,214,246,.16),rgba(255,184,107,.10)); }
+  .card { position:relative; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:26px; backdrop-filter:blur(8px); transition:transform .25s, border-color .25s; overflow:hidden; }
+  .card::after { content:""; position:absolute; inset:-1px; border-radius:inherit; background:radial-gradient(400px 160px at var(--mx,50%) var(--my,0%), rgba(125,214,246,.14), transparent 60%); opacity:0; transition:opacity .25s; pointer-events:none; }
+  .card:hover { transform:translateY(-3px); border-color:rgba(125,214,246,.35); } .card:hover::after { opacity:1; }
+  .card h3 { margin:14px 0 6px; font-size:1.15rem; } .card p { margin:0; color:var(--mute); }
+  .ico { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:1.4rem; background:linear-gradient(135deg,rgba(125,214,246,.18),rgba(255,184,107,.14)); }
+  .c2{grid-column:span 2;} .c3{grid-column:span 3;} .c4{grid-column:span 4;} .c6{grid-column:span 6;}
+  .card.hl { background:linear-gradient(135deg,rgba(125,214,246,.14),rgba(255,184,107,.09)); }
   .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
-  .lvl .tag { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:4px 10px; border-radius:999px; }
-  .lvl.full .tag { background:rgba(123,224,164,.15); color:var(--green); }
-  .lvl.part .tag { background:rgba(255,184,107,.15); color:var(--orange); }
-  .lvl.gen .tag { background:rgba(125,214,246,.15); color:var(--blue); }
-  .need { margin-top:18px; color:var(--mute); }
-  .need b { color:var(--ink); }
-  footer { border-top:1px solid var(--line); margin-top:50px; padding:30px 0 60px; color:var(--mute); font-size:.88rem; }
-  footer p { max-width:60em; } footer a { margin-right:16px; }
-  @media (max-width:860px){ .hero{grid-template-columns:1fr; padding-top:20px;} .phone{transform:none; width:260px;} .bento,.levels{grid-template-columns:1fr;} .c2,.c3,.c4{grid-column:auto;} }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .card{transition:none} }
+  .tag { display:inline-block; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
+  .full .tag { background:rgba(123,224,164,.15); color:var(--green); } .part .tag { background:rgba(255,184,107,.15); color:var(--orange); } .gen .tag { background:rgba(125,214,246,.15); color:var(--blue); }
+  .need { margin:22px 0 0; color:var(--mute); } .need b { color:var(--ink); }
+  .final { text-align:center; margin:70px 0 0; padding:60px 24px; border:1px solid var(--line); border-radius:32px; background:radial-gradient(600px 240px at 50% 0%, rgba(255,184,107,.16), transparent 70%), var(--card); }
+  .final h2 { margin-top:0; } .final .cta { justify-content:center; }
+  footer { margin-top:60px; border-top:1px solid var(--line); padding:30px 0 70px; color:var(--mute); font-size:.88rem; }
+  footer p { max-width:62em; } footer a { margin-right:18px; }
+  .rv { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; } .rv.in { opacity:1; transform:none; }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:36px; min-height:0;} .fan{height:520px;} .ph{width:220px;} .stats{grid-template-columns:repeat(2,1fr);} .bento,.levels{grid-template-columns:1fr;} .c2,.c3,.c4,.c6{grid-column:auto;} .nav .links a.l{display:none;} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important;} .rv{opacity:1;transform:none;} html{scroll-behavior:auto} }
 </style>
 <script>
 (function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("lang")}catch(e){}
@@ -81,91 +105,119 @@ window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStora
 </script>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="brand"><img src="icon.png" alt="R-Dash">R-Dash</div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="#"><img src="icon.png" alt="R-Dash">R-Dash</a>
+  <div class="links">
+    <a class="l" href="#screens"><span lang="en">Screens</span><span lang="fr">Écrans</span></a>
+    <a class="l" href="#features"><span lang="en">Features</span><span lang="fr">Fonctions</span></a>
+    <a class="l" href="#compat"><span lang="en">Compatibility</span><span lang="fr">Compatibilité</span></a>
     <div class="lang"><a data-l="en" href="#" onclick="return setLang('en')">EN</a><a data-l="fr" href="#" onclick="return setLang('fr')">FR</a></div>
   </div>
+</nav>
 
+<div class="wrap">
   <header class="hero">
     <div>
       <span class="eyebrow"><i></i><span lang="en">Android · Bluetooth OBD</span><span lang="fr">Android · OBD Bluetooth</span></span>
-      <h1 lang="en">Your car, <em>live</em> on your phone.</h1>
-      <h1 lang="fr">Votre voiture, <em>en direct</em> sur votre téléphone.</h1>
-      <p class="lead" lang="en">R-Dash reads your car through a Bluetooth OBD adapter and turns the data into a clear dashboard: speed, temperatures, consumption, particulate filter. No ads, no account, no Internet access.</p>
-      <p class="lead" lang="fr">R-Dash lit votre voiture via un adaptateur OBD Bluetooth et la transforme en tableau de bord clair : vitesse, températures, consommation, filtre à particules. Sans publicité, sans compte, sans accès Internet.</p>
+      <h1 lang="en">Your car, <em>live</em> in your pocket.</h1>
+      <h1 lang="fr">Votre voiture, <em>en direct</em> dans la poche.</h1>
+      <p class="lead" lang="en">R-Dash turns any phone into a clear, beautiful dashboard: speed, temperatures, consumption, particulate filter and more, read through a Bluetooth OBD adapter.</p>
+      <p class="lead" lang="fr">R-Dash transforme votre téléphone en tableau de bord clair et soigné : vitesse, températures, consommation, filtre à particules et plus, lus via un adaptateur OBD Bluetooth.</p>
       <div class="cta">
         <a class="btn primary" href="#" lang="en">Coming soon on Google Play</a>
         <a class="btn primary" href="#" lang="fr">Bientôt sur Google Play</a>
-        <a class="btn ghost" href="#features"><span lang="en">See what it does</span><span lang="fr">Découvrir</span></a>
+        <a class="btn ghost" href="#screens"><span lang="en">See the screens</span><span lang="fr">Voir les écrans</span></a>
       </div>
+      <div class="trust"><span lang="en">No ads</span><span lang="fr">Sans pub</span><span lang="en">No account</span><span lang="fr">Sans compte</span><span lang="en">No Internet access</span><span lang="fr">Sans accès Internet</span></div>
     </div>
-    <div class="phone" aria-hidden="true">
-      <div class="screen">
-        <div class="sbar"><span>R-Dash</span><span>● OBD</span></div>
-        <div class="gauge">
-          <svg viewBox="0 0 200 120"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7DD6F6"/><stop offset="1" stop-color="#FFB86B"/></linearGradient></defs>
-            <path d="M15 110 A85 85 0 0 1 185 110" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="12" stroke-linecap="round"/>
-            <path d="M15 110 A85 85 0 0 1 150 38" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/></svg>
-          <div class="v"><b>87</b><span>km/h</span></div>
-        </div>
-        <div class="tiles">
-          <div class="tile"><small>RPM</small><b>2 140</b><div class="bar"><i style="width:55%"></i></div></div>
-          <div class="tile"><small>Coolant</small><b>91 °C</b><div class="bar"><i style="width:70%;background:#7BE0A4"></i></div></div>
-          <div class="tile"><small>L/100</small><b>5.4</b><div class="bar"><i style="width:38%;background:#FFB86B"></i></div></div>
-          <div class="tile"><small>DPF</small><b>23 %</b><div class="bar"><i style="width:23%"></i></div></div>
-        </div>
-        <span class="pill">● Demo</span>
-      </div>
+    <div class="fan" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="ph l"><img src="img/vehicule.webp" width="583" height="1162" alt=""></div>
+      <div class="ph r"><img src="img/moteur.webp" width="583" height="1163" alt=""></div>
+      <div class="ph c"><img src="img/fap.webp" width="583" height="1162" alt=""></div>
     </div>
   </header>
 
+  <div class="stats rv">
+    <div class="stat"><b>5</b><span lang="en">dedicated pages</span><span lang="fr">pages dédiées</span></div>
+    <div class="stat"><b>0</b><span lang="en">ads or trackers</span><span lang="fr">pub ou traceur</span></div>
+    <div class="stat"><b>100%</b><span lang="en">on-device data</span><span lang="fr">données sur le téléphone</span></div>
+    <div class="stat"><b>FR · EN</b><span lang="en">two languages</span><span lang="fr">deux langues</span></div>
+  </div>
+
+  <section id="screens">
+    <div class="kick rv" lang="en">The app</div><div class="kick rv" lang="fr">L'application</div>
+    <h2 class="rv" lang="en">Built to be read at a glance.</h2><h2 class="rv" lang="fr">Pensée pour se lire d'un coup d'œil.</h2>
+    <p class="sub rv" lang="en">Five pages, one clear idea each. Blue is normal, orange needs your attention, red is a problem. Swipe to explore.</p>
+    <p class="sub rv" lang="fr">Cinq pages, une idée claire chacune. Bleu = normal, orange = à surveiller, rouge = problème. Faites défiler pour explorer.</p>
+    <div class="gal">
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/vehicule.webp" width="583" height="1162" alt="Vehicle"></div>
+        <h3 lang="en">Vehicle</h3><h3 lang="fr">Véhicule</h3><p lang="en">Overall status, tyre pressures, drivetrain.</p><p lang="fr">État général, pression des pneus, transmission.</p></div>
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/conduite.webp" width="583" height="1162" alt="Driving"></div>
+        <h3 lang="en">Driving</h3><h3 lang="fr">Conduite</h3><p lang="en">Consumption, range and the last 7 days.</p><p lang="fr">Consommation, autonomie et 7 derniers jours.</p></div>
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/fap.webp" width="583" height="1162" alt="Particulate filter"></div>
+        <h3 lang="en">Particulate filter</h3><h3 lang="fr">Filtre à particules</h3><p lang="en">Soot curve, next regeneration, history.</p><p lang="fr">Courbe de suie, prochaine régénération, historique.</p></div>
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/regen.webp" width="583" height="1163" alt="Regeneration"></div>
+        <h3 lang="en">Live regeneration</h3><h3 lang="fr">Régénération en cours</h3><p lang="en">A big countdown so you don't cut the engine.</p><p lang="fr">Un grand compte à rebours pour ne pas couper le moteur.</p></div>
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/antipollution.webp" width="583" height="1163" alt="Emissions"></div>
+        <h3 lang="en">Emissions</h3><h3 lang="fr">Antipollution</h3><p lang="en">EGR circuits explained, not just displayed.</p><p lang="fr">Circuits EGR expliqués, pas seulement affichés.</p></div>
+      <div class="shot"><div class="ph2"><img loading="lazy" src="img/moteur.webp" width="583" height="1163" alt="Engine"></div>
+        <h3 lang="en">Engine</h3><h3 lang="fr">Moteur</h3><p lang="en">Boost, torque, temperatures at a glance.</p><p lang="fr">Turbo, couple, températures d'un coup d'œil.</p></div>
+    </div>
+    <p class="sub rv" style="font-size:.85rem;margin-top:-10px" lang="en">Illustrative screens with sample data.</p>
+    <p class="sub rv" style="font-size:.85rem;margin-top:-10px" lang="fr">Écrans illustratifs avec des données d'exemple.</p>
+  </section>
+
   <section id="features">
-    <h2 lang="en">Everything your dashboard doesn't show</h2><h2 lang="fr">Tout ce que votre tableau de bord ne montre pas</h2>
-    <p class="sub" lang="en">Live data, history and alerts, all computed on your phone.</p><p class="sub" lang="fr">Données en direct, historiques et alertes, tout est calculé sur votre téléphone.</p>
+    <div class="kick rv" lang="en">Features</div><div class="kick rv" lang="fr">Fonctions</div>
+    <h2 class="rv" lang="en">Everything your dashboard doesn't show.</h2><h2 class="rv" lang="fr">Tout ce que votre tableau de bord ne montre pas.</h2>
     <div class="bento">
-      <div class="card hl c4"><div class="ico">📟</div><h3 lang="en">Live dashboard</h3><h3 lang="fr">Tableau de bord en direct</h3>
+      <div class="card hl c4 rv"><div class="ico">📟</div><h3 lang="en">Live dashboard</h3><h3 lang="fr">Tableau de bord en direct</h3>
         <p lang="en">Speed, engine speed, temperatures, battery, boost and tyre pressures when your car provides them.</p>
         <p lang="fr">Vitesse, régime, températures, batterie, turbo et pression des pneus quand la voiture la fournit.</p></div>
-      <div class="card c2"><div class="ico">🧪</div><h3 lang="en">Demo mode</h3><h3 lang="fr">Mode démo</h3>
+      <div class="card c2 rv"><div class="ico">🧪</div><h3 lang="en">Demo mode</h3><h3 lang="fr">Mode démo</h3>
         <p lang="en">Try every screen without a car.</p><p lang="fr">Essayez tous les écrans sans voiture.</p></div>
-      <div class="card c2"><div class="ico">⛽</div><h3 lang="en">Consumption</h3><h3 lang="fr">Consommation</h3>
+      <div class="card c2 rv"><div class="ico">⛽</div><h3 lang="en">Consumption</h3><h3 lang="fr">Consommation</h3>
         <p lang="en">Per trip, per day and per fill-up, with cost in your currency and estimated range.</p>
         <p lang="fr">Par trajet, par jour et par plein, avec le coût dans votre devise et l'autonomie estimée.</p></div>
-      <div class="card c2"><div class="ico">🔥</div><h3 lang="en">Particulate filter</h3><h3 lang="fr">Filtre à particules</h3>
+      <div class="card c2 rv"><div class="ico">🔥</div><h3 lang="en">Particulate filter</h3><h3 lang="fr">Filtre à particules</h3>
         <p lang="en">Soot level, regeneration alerts and history on supported diesel cars.</p>
         <p lang="fr">Niveau de suie, alertes et historique des régénérations sur les diesel compatibles.</p></div>
-      <div class="card c2"><div class="ico">🚘</div><h3 lang="en">Several cars</h3><h3 lang="fr">Plusieurs voitures</h3>
+      <div class="card c2 rv"><div class="ico">🚘</div><h3 lang="en">Several cars</h3><h3 lang="fr">Plusieurs voitures</h3>
         <p lang="en">Each car is recognised by its VIN and keeps its own histories.</p>
         <p lang="fr">Chaque voiture est reconnue par son VIN et garde ses propres historiques.</p></div>
-      <div class="card hl c6"><div class="ico">🔒</div><h3 lang="en">Private by design</h3><h3 lang="fr">Confidentialité d'abord</h3>
+      <div class="card hl c6 rv"><div class="ico">🔒</div><h3 lang="en">Private by design</h3><h3 lang="fr">Confidentialité d'abord</h3>
         <p lang="en">No ads, no account, no Internet permission. Everything stays on your phone. <a href="privacy/">Read the privacy policy</a>.</p>
         <p lang="fr">Aucune publicité, aucun compte, aucune permission Internet. Tout reste sur votre téléphone. <a href="privacy/">Lire la politique de confidentialité</a>.</p></div>
     </div>
   </section>
 
-  <section>
-    <h2 lang="en">Compatibility</h2><h2 lang="fr">Compatibilité</h2>
-    <p class="sub" lang="en">From vehicle-specific pages to standard OBD values.</p><p class="sub" lang="fr">Des pages propres au véhicule aux valeurs OBD standard.</p>
+  <section id="compat">
+    <div class="kick rv" lang="en">Compatibility</div><div class="kick rv" lang="fr">Compatibilité</div>
+    <h2 class="rv" lang="en">From vehicle-specific to standard OBD.</h2><h2 class="rv" lang="fr">Du spécifique au véhicule à l'OBD standard.</h2>
     <div class="levels">
-      <div class="card lvl full"><span class="tag" lang="en">Full</span><span class="tag" lang="fr">Complet</span>
-        <p style="margin-top:12px" lang="en">Vehicle-specific pages. Verified today on the Renault Kadjar 1.6 dCi 4WD.</p>
-        <p style="margin-top:12px" lang="fr">Pages propres au véhicule. Vérifié aujourd'hui sur le Renault Kadjar 1.6 dCi 4WD.</p></div>
-      <div class="card lvl part"><span class="tag" lang="en">Partial</span><span class="tag" lang="fr">Partiel</span>
-        <p style="margin-top:12px" lang="en">Engine data for other Renault and Dacia cars, depending on the control unit. Being extended with the help of testers.</p>
-        <p style="margin-top:12px" lang="fr">Données moteur d'autres Renault et Dacia selon le calculateur. Étendu avec l'aide des testeurs.</p></div>
-      <div class="card lvl gen"><span class="tag" lang="en">Generic OBD</span><span class="tag" lang="fr">OBD générique</span>
-        <p style="margin-top:12px" lang="en">Standard OBD values (speed, rpm, temperatures, fuel) on most cars.</p>
-        <p style="margin-top:12px" lang="fr">Valeurs OBD standard (vitesse, régime, températures, carburant) sur la plupart des voitures.</p></div>
+      <div class="card full rv"><span class="tag" lang="en">Full</span><span class="tag" lang="fr">Complet</span>
+        <p style="margin-top:14px" lang="en">Vehicle-specific pages. Verified today on the Renault Kadjar 1.6 dCi 4WD.</p>
+        <p style="margin-top:14px" lang="fr">Pages propres au véhicule. Vérifié aujourd'hui sur le Renault Kadjar 1.6 dCi 4WD.</p></div>
+      <div class="card part rv"><span class="tag" lang="en">Partial</span><span class="tag" lang="fr">Partiel</span>
+        <p style="margin-top:14px" lang="en">Engine data for other Renault and Dacia cars, depending on the control unit. Being extended with the help of testers.</p>
+        <p style="margin-top:14px" lang="fr">Données moteur d'autres Renault et Dacia selon le calculateur. Étendu avec l'aide des testeurs.</p></div>
+      <div class="card gen rv"><span class="tag" lang="en">Generic OBD</span><span class="tag" lang="fr">OBD générique</span>
+        <p style="margin-top:14px" lang="en">Standard OBD values (speed, rpm, temperatures, fuel) on most cars.</p>
+        <p style="margin-top:14px" lang="fr">Valeurs OBD standard (vitesse, régime, températures, carburant) sur la plupart des voitures.</p></div>
     </div>
-    <p class="need" lang="en">You need an <b>ELM327-compatible Bluetooth OBD adapter</b> (the vLinker MC+ is recommended) and <b>Android 8 or later</b>. R-Dash only reads: it never writes to your car.</p>
-    <p class="need" lang="fr">Il faut un <b>adaptateur OBD Bluetooth compatible ELM327</b> (le vLinker MC+ est conseillé) et <b>Android 8 ou plus</b>. R-Dash ne fait que lire : il n'écrit jamais dans votre voiture.</p>
+    <p class="need rv" lang="en">You need an <b>ELM327-compatible Bluetooth OBD adapter</b> (the vLinker MC+ is recommended) and <b>Android 8 or later</b>. R-Dash only reads: it never writes to your car.</p>
+    <p class="need rv" lang="fr">Il faut un <b>adaptateur OBD Bluetooth compatible ELM327</b> (le vLinker MC+ est conseillé) et <b>Android 8 ou plus</b>. R-Dash ne fait que lire : il n'écrit jamais dans votre voiture.</p>
   </section>
 
-  <section>
-    <h2 lang="en">Contact</h2><h2 lang="fr">Contact</h2>
-    <p><a href="mailto:support@xtendev.com">support@xtendev.com</a></p>
-  </section>
+  <div class="final rv">
+    <h2 lang="en">Ready to see your car differently?</h2><h2 lang="fr">Prêt à voir votre voiture autrement ?</h2>
+    <p class="sub" style="margin:0 auto 26px" lang="en">R-Dash is coming soon on Google Play. Questions or a car to test? Write to us.</p>
+    <p class="sub" style="margin:0 auto 26px" lang="fr">R-Dash arrive bientôt sur Google Play. Une question, une voiture à tester ? Écrivez-nous.</p>
+    <div class="cta"><a class="btn primary" href="#" lang="en">Coming soon on Google Play</a><a class="btn primary" href="#" lang="fr">Bientôt sur Google Play</a><a class="btn ghost" href="mailto:support@xtendev.com">support@xtendev.com</a></div>
+  </div>
 
   <footer>
     <p lang="en">R-Dash is published by Ste XTENDEV SUARL (Tunisia). Independent app, not affiliated with or endorsed by Renault, Dacia or any vehicle maker. Renault and Dacia are trademarks of their respective owners.</p>
@@ -173,5 +225,14 @@ window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStora
     <p><a href="privacy/" lang="en">Privacy policy</a><a href="privacy/" lang="fr">Politique de confidentialité</a></p>
   </footer>
 </div>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px');});});
+})();
+</script>
 </body>
 </html>
