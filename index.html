@@ -88,6 +88,13 @@
   .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .tag { display:inline-block; font-size:.75rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:5px 12px; border-radius:999px; }
   .full .tag { background:rgba(123,224,164,.15); color:var(--green); } .part .tag { background:rgba(255,184,107,.15); color:var(--orange); } .gen .tag { background:rgba(125,214,246,.15); color:var(--blue); }
+  .invite { margin:30px 0 0; padding:34px 30px; border:1px solid rgba(255,184,107,.4); border-radius:28px; background:radial-gradient(640px 260px at 50% 0%, rgba(255,184,107,.18), transparent 70%), var(--card); }
+  .invite h2 { margin:0 0 10px; } .invite .sub { margin-bottom:22px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 24px; padding:0; list-style:none; }
+  .steps li { padding:18px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.03); color:var(--mute); font-size:.95rem; }
+  .steps li b { display:block; color:var(--ink); margin-bottom:6px; }
+  .steps li i { display:inline-grid; place-items:center; width:26px; height:26px; margin-right:8px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--orange)); color:#0B0F12; font-style:normal; font-weight:800; font-size:.85rem; }
+  @media (max-width:900px){ .steps{grid-template-columns:1fr;} }
   .need { margin:22px 0 0; color:var(--mute); } .need b { color:var(--ink); }
   .final { text-align:center; margin:70px 0 0; padding:60px 24px; border:1px solid var(--line); border-radius:32px; background:radial-gradient(600px 240px at 50% 0%, rgba(255,184,107,.16), transparent 70%), var(--card); }
   .final h2 { margin-top:0; } .final .cta { justify-content:center; }
@@ -126,12 +133,11 @@ window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStora
       <p class="lead" lang="en">R-Dash turns any phone into a clear, beautiful dashboard: speed, temperatures, consumption, particulate filter and more, read through a Bluetooth OBD adapter.</p>
       <p class="lead" lang="fr">R-Dash transforme votre téléphone en tableau de bord clair et soigné : vitesse, températures, consommation, filtre à particules et plus, lus via un adaptateur OBD Bluetooth.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/mouaz10/rdash-site/releases/download/latest/RDash.apk" download><span lang="en">Download R-Dash (APK)</span><span lang="fr">Télécharger R-Dash (APK)</span></a>
-        <a class="btn ghost" href="https://github.com/mouaz10/rdash-site/releases/download/latest/KadjarDash.apk" download><span lang="en">Kadjar Dash (with Android Auto)</span><span lang="fr">Kadjar Dash (avec Android Auto)</span></a>
+        <a class="btn primary" href="#test"><span lang="en">Become a tester (Google Play)</span><span lang="fr">Devenir testeur (Google Play)</span></a>
         <a class="btn ghost" href="#screens"><span lang="en">See the screens</span><span lang="fr">Voir les écrans</span></a>
       </div>
-      <p class="sub" style="font-size:.85rem;margin:14px 0 0" lang="en">Latest build, direct APK. <b>R-Dash</b>: phone only, no Android Auto. <b>Kadjar Dash</b>: personal version with Android Auto. Allow "install unknown apps" on your phone. Google Play version coming soon.</p>
-      <p class="sub" style="font-size:.85rem;margin:14px 0 0" lang="fr">Dernière version, APK direct. <b>R-Dash</b> : téléphone seul, sans Android Auto. <b>Kadjar Dash</b> : version perso avec Android Auto. Autorisez « installer des applications inconnues » sur votre téléphone. Version Google Play bientôt.</p>
+      <p class="sub" style="font-size:.85rem;margin:14px 0 0" lang="en">R-Dash is in closed testing on Google Play: we need testers to open it to everyone. Direct APKs are also available <a href="#test">below</a>.</p>
+      <p class="sub" style="font-size:.85rem;margin:14px 0 0" lang="fr">R-Dash est en test fermé sur Google Play : il nous faut des testeurs pour l'ouvrir à tous. Les APK directs sont aussi disponibles <a href="#test">plus bas</a>.</p>
       <div class="trust"><span lang="en">No ads</span><span lang="fr">Sans pub</span><span lang="en">No account</span><span lang="fr">Sans compte</span><span lang="en">No Internet access</span><span lang="fr">Sans accès Internet</span></div>
     </div>
     <div class="fan" aria-hidden="true">
@@ -141,6 +147,24 @@ window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStora
       <div class="ph c"><img src="img/fap.webp" width="583" height="1162" alt=""></div>
     </div>
   </header>
+
+  <section id="test" class="invite rv">
+    <div class="kick" lang="en">Closed test</div><div class="kick" lang="fr">Test fermé</div>
+    <h2 lang="en">Help us test R-Dash on Google Play</h2><h2 lang="fr">Aidez-nous à tester R-Dash sur Google Play</h2>
+    <p class="sub" lang="en">Google requires 12 testers to keep the app installed for 14 days before it can be released to everyone. If you drive a Renault or Dacia (or any car with an OBD2 port), join us: your feedback shapes the app. No OBD adapter? The built-in demo mode lets you try every screen.</p>
+    <p class="sub" lang="fr">Google exige 12 testeurs qui gardent l'application installée pendant 14 jours avant de pouvoir la publier pour tout le monde. Si vous conduisez une Renault ou une Dacia (ou toute voiture avec prise OBD2), rejoignez-nous : vos retours font évoluer l'application. Pas d'adaptateur OBD ? Le mode démo permet d'essayer tous les écrans.</p>
+    <ol class="steps">
+      <li><b><i>1</i><span lang="en">Join the testers group</span><span lang="fr">Rejoindre le groupe de testeurs</span></b><span lang="en">Use the same Google account as the Play Store on your phone.</span><span lang="fr">Avec le même compte Google que le Play Store de votre téléphone.</span></li>
+      <li><b><i>2</i><span lang="en">Become a tester</span><span lang="fr">Devenir testeur</span></b><span lang="en">Open the test page and tap “Become a tester”, then install from Google Play.</span><span lang="fr">Ouvrez la page de test et touchez « Devenir testeur », puis installez depuis Google Play.</span></li>
+      <li><b><i>3</i><span lang="en">Keep it for 14 days</span><span lang="fr">Gardez-la 14 jours</span></b><span lang="en">Just leave R-Dash installed and use it when you drive. You need a Bluetooth OBD2 adapter, or use the demo mode.</span><span lang="fr">Laissez R-Dash installée et utilisez-la en roulant. Il faut un adaptateur OBD2 Bluetooth, sinon le mode démo.</span></li>
+    </ol>
+    <div class="cta" style="margin-top:0">
+      <a class="btn ghost" href="https://groups.google.com/g/rdash-testeurs" target="_blank" rel="noopener"><span lang="en">1 · Join the Google group</span><span lang="fr">1 · Rejoindre le groupe Google</span></a>
+      <a class="btn primary" href="https://play.google.com/apps/testing/com.xtendev.rdash" target="_blank" rel="noopener"><span lang="en">2 · Become a tester on Google Play</span><span lang="fr">2 · Devenir testeur sur Google Play</span></a>
+    </div>
+    <p class="sub" style="font-size:.85rem;margin:18px 0 0" lang="en">Do step 1 first: the Play page only works once your Google account is in the group (it can take a few minutes). Prefer not to use Google Play? Direct APKs: <a href="https://github.com/mouaz10/rdash-site/releases/download/latest/RDash.apk" download>R-Dash</a> (phone only) · <a href="https://github.com/mouaz10/rdash-site/releases/download/latest/KadjarDash.apk" download>Kadjar Dash</a> (personal version with Android Auto). Allow “install unknown apps” first. Please use Google Play if you can: it's what helps R-Dash get officially released.</p>
+    <p class="sub" style="font-size:.85rem;margin:18px 0 0" lang="fr">Faites d'abord l'étape 1 : la page Play ne fonctionne qu'une fois votre compte Google dans le groupe (quelques minutes parfois). Pas de Google Play ? APK directs : <a href="https://github.com/mouaz10/rdash-site/releases/download/latest/RDash.apk" download>R-Dash</a> (téléphone seul) · <a href="https://github.com/mouaz10/rdash-site/releases/download/latest/KadjarDash.apk" download>Kadjar Dash</a> (version perso avec Android Auto). Autorisez d'abord « installer des applications inconnues ». Passez par Google Play si vous pouvez : c'est ce qui aide R-Dash à sortir officiellement.</p>
+  </section>
 
   <div class="stats rv">
     <div class="stat"><b>5</b><span lang="en">dedicated pages</span><span lang="fr">pages dédiées</span></div>
@@ -216,9 +240,9 @@ window.setLang=function(x){d.setAttribute("data-lang",x);d.lang=x;try{localStora
 
   <div class="final rv">
     <h2 lang="en">Ready to see your car differently?</h2><h2 lang="fr">Prêt à voir votre voiture autrement ?</h2>
-    <p class="sub" style="margin:0 auto 26px" lang="en">R-Dash is coming soon on Google Play. Questions or a car to test? Write to us.</p>
-    <p class="sub" style="margin:0 auto 26px" lang="fr">R-Dash arrive bientôt sur Google Play. Une question, une voiture à tester ? Écrivez-nous.</p>
-    <div class="cta"><a class="btn primary" href="#" lang="en">Coming soon on Google Play</a><a class="btn primary" href="#" lang="fr">Bientôt sur Google Play</a><a class="btn ghost" href="mailto:support-rdash@xtendev.com">support-rdash@xtendev.com</a></div>
+    <p class="sub" style="margin:0 auto 26px" lang="en">R-Dash is in closed testing on Google Play. Join the testers, or write to us with a question or a car to test.</p>
+    <p class="sub" style="margin:0 auto 26px" lang="fr">R-Dash est en test fermé sur Google Play. Rejoignez les testeurs, ou écrivez-nous pour une question ou une voiture à tester.</p>
+    <div class="cta"><a class="btn primary" href="#test" lang="en">Become a tester</a><a class="btn primary" href="#test" lang="fr">Devenir testeur</a><a class="btn ghost" href="mailto:support-rdash@xtendev.com">support-rdash@xtendev.com</a></div>
   </div>
 
   <footer>
